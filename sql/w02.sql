@@ -36,7 +36,6 @@ ORDER BY course_count DESC, if (course_count == course_count, c.teacher ASC);
 
 
 -- 区画11：授業が1つも入っていない教室（教室コードの順）
-
 SELECT r.code, r.building, r.capacity
 From rooms AS r
 LEFT JOIN courses AS c
