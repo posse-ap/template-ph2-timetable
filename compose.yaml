@@ -17,6 +17,7 @@ services:
     build: ./docker/php
     volumes:
       - ./src:/var/www/html
+      - vendor:/var/www/html/vendor
     depends_on:
       - db
 
@@ -34,6 +35,6 @@ services:
       - db-data:/var/lib/postgresql
       # 初回起動時（ボリュームが空のとき）だけ、このフォルダの .sql が順に実行される
       - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
-
 volumes:
   db-data:
+  vendor:
