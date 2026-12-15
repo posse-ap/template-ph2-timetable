@@ -3,9 +3,29 @@
 namespace App\Http\Controllers;
 
 use App\Models\TimetableEntry;
+use Illuminate\Http\Request;
 
 class TimetableEntryController extends Controller
 {
+    public function create()
+    {
+        return view('entries.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'day' => ['required', 'integer', 'between:1,5'],
+            'period' => ['required', 'integer', 'between:1,6'],
+            'title' => ['required', 'string'],
+            'room' => ['nullable', 'string'],
+        ]);
+
+        TimetableEntry::create($validated);
+
+        return redirect('/entries');
+    }
+
     public function index()
     {
         $entries = TimetableEntry::orderBy('day')
